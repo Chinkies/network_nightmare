@@ -18,7 +18,6 @@
 [ext_resource type="Resource" uid="uid://ch80pit6enhd7" path="res://resources/devices/level_3/receiver_green_2.tres" id="12_4rqxl"]
 [ext_resource type="Script" uid="uid://dgyc14pvgr5ue" path="res://ui/tutorial_page/tutorial_page.gd" id="12_q2rpx"]
 [ext_resource type="Resource" uid="uid://byhp1ekudo153" path="res://resources/devices/level_3/receiver_green_3.tres" id="13_g2b1r"]
-[ext_resource type="Script" uid="uid://bqsv0ibs8kdpn" path="res://core/resource_definitions/level_objective/dropped_packet_count_objective.gd" id="17_8d3yn"]
 [ext_resource type="Script" uid="uid://fqrne22um1g2" path="res://core/resource_definitions/level_objective/max_device_count_objective.gd" id="18_4rqxl"]
 
 [sub_resource type="Resource" id="Resource_au533"]
@@ -388,19 +387,12 @@ objective_id = "3"
 description = "Délivrer les 7 paquets verts."
 metadata/_custom_type_script = "uid://bkcxp38ps4ory"
 
-[sub_resource type="Resource" id="Resource_6abal"]
-script = ExtResource("17_8d3yn")
-max_dropped_packets = 78
-objective_id = "4"
-description = "Ne pas délivrer au mauvais endroit plus de 78 paquets dédoublés."
-metadata/_custom_type_script = "uid://bqsv0ibs8kdpn"
-
 [sub_resource type="Resource" id="Resource_hcrga"]
 script = ExtResource("18_4rqxl")
 max_device_counts = Dictionary[int, int]({
 3: 4
 })
-objective_id = "5"
+objective_id = "4"
 description = "Utiliser au maximum 4 switchs."
 metadata/_custom_type_script = "uid://fqrne22um1g2"
 
@@ -414,6 +406,6 @@ initial_devices = Array[ExtResource("4_gw5ix")]([SubResource("Resource_jciun"), 
 device_limits = Dictionary[int, int]({
 3: 5
 })
-objectives = Array[ExtResource("9_l4wtj")]([SubResource("Resource_40y5m"), SubResource("Resource_p62ga"), SubResource("Resource_4rqxl"), SubResource("Resource_6abal"), SubResource("Resource_hcrga")])
+objectives = Array[ExtResource("9_l4wtj")]([SubResource("Resource_40y5m"), SubResource("Resource_p62ga"), SubResource("Resource_4rqxl"), SubResource("Resource_hcrga")])
 show_tutorial_on_start = false
 hints = Array[ExtResource("3_5qv61")]([SubResource("Resource_mlash")])
