@@ -19,7 +19,45 @@ Les appareils :
 - **Ordinateur** : la couleur et le numéro de son écran indiquent les paquets qu'il attend.
 - **Switch** : relie plusieurs appareils. Il apprend au fil du trafic sur quel port se trouve chaque destinataire, et diffuse le paquet sur tous ses ports tant qu'il ne le sait pas encore, comme un vrai switch.
 
-Les objectifs combinent plusieurs contraintes : livrer un nombre de paquets à chaque destinataire, limiter les paquets livrés au mauvais endroit, n'en laisser expirer aucun, ne pas dépasser un nombre de switchs ou une durée.
+## Concepts réseau abordés
+
+Le jeu simplifie le fonctionnement d'un réseau local tout en gardant ses mécanismes essentiels :
+
+| Concept | Dans le jeu |
+|---|---|
+| **Paquet et adresse de destination** | Chaque paquet porte une adresse : la couleur et le numéro de l'ordinateur qui doit le recevoir. |
+| **Topologie et câblage** | Le joueur choisit comment relier les appareils. Un câble relie deux ports et a une longueur, donc un temps de transit. |
+| **Ports et sens de circulation** | Chaque face d'un appareil a un type de port : entrée seule, sortie seule, ou dynamique (entrée ou sortie selon le câblage). Un émetteur n'a qu'une sortie, un ordinateur qu'une entrée. Le switch combine une entrée, une sortie et deux ports dynamiques. |
+| **Commutation (switch)** | Le switch tient une table qui associe chaque destinataire à l'un de ses ports, et envoie le paquet uniquement sur ce port. |
+| **Diffusion (broadcast)** | Tant que le switch ne connaît pas le destinataire, il copie le paquet sur tous ses ports. Les copies qui arrivent au mauvais ordinateur sont perdues. |
+| **Apprentissage des routes** | Lorsqu'un paquet atteint le bon ordinateur, chaque switch traversé retient le port qui y mène. Les paquets suivants pour ce destinataire ne sont plus diffusés. |
+| **Interconnexion de switchs** | Un switch peut être relié à un autre switch, pour desservir plus d'ordinateurs ou structurer le réseau en plusieurs segments. |
+
+Le moteur gère aussi la durée de vie des paquets (TTL), prévue pour les niveaux à venir.
+
+## Objectifs pédagogiques
+
+À la fin de la campagne, le joueur doit être capable de :
+
+1. **Lire un réseau** : identifier les émetteurs, les destinataires et l'adresse portée par chaque paquet.
+2. **Câbler une topologie** qui relie chaque émetteur à ses destinataires, en respectant le sens des ports.
+3. **Comprendre pourquoi un switch diffuse** un paquet inconnu, et pourquoi cette diffusion génère du trafic inutile.
+4. **Comprendre l'apprentissage** d'un switch : après la première livraison, le trafic devient ciblé.
+5. **Concevoir un réseau à plusieurs switchs** quand un seul ne suffit plus, en limitant le nombre d'équipements.
+
+L'apprentissage passe par l'essai-erreur : le joueur lance la simulation, observe où les paquets se perdent, puis corrige son réseau.
+
+## Progression des niveaux
+
+Chaque niveau introduit une notion, puis la combine avec les précédentes.
+
+| Niveau | Notion introduite | Objectifs |
+|---|---|---|
+| **1** | Émetteur, ordinateur, câble (avec tutoriel complet) | Délivrer les 5 paquets bleus au serveur bleu. |
+| **2** | Le switch : diffusion puis apprentissage | Délivrer les 9 paquets à trois ordinateurs avec un seul switch. |
+| **3** | Plusieurs switchs reliés entre eux | Délivrer les 7 paquets bleus, les 6 jaunes et les 7 verts à neuf ordinateurs, avec au maximum 4 switchs. |
+
+Le validateur accepte d'autres types d'objectifs, réutilisables dans de futurs niveaux : limiter les paquets livrés au mauvais endroit, n'en laisser expirer aucun, ou terminer sous une durée maximale.
 
 ## Fonctionnalités
 
